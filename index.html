@@ -153,7 +153,7 @@ body{position:relative}
 <div class="toast" id="ts" role="status" style="font-size:16px;font-weight:700"></div>
 <div class="grid" id="g"></div>
 <div class="rv" id="rv" hidden role="dialog" aria-modal="true" aria-label="Insulto del giorno"><button class="btn sec" id="rc" type="button">← Calendario</button><img class="rimg" id="ri" alt=""><div class="dn" id="dn"></div><h2 id="rh"></h2>
-<label for="rn" class="note">Sfogati (resta salvato solo su questo dispositivo)</label>
+<label for="rn" class="note">Sfogati</label>
 <textarea id="rn" maxlength="1500" placeholder="Scrivi qui il tuo insulto natalizio…"></textarea>
 <button class="btn" id="rs">Mandalo a un bastardo</button></div>
 <p class="note">Una finestrella al giorno dal 1° dicembre. Quelle già aperte restano segnate su questo dispositivo.</p>
@@ -246,7 +246,7 @@ function draw(){var g=$("g");g.innerHTML="";
   g.appendChild(b)})(d)}}
 function closeRv(){$("rv").hidden=true;document.body.style.overflow="";document.body.classList.remove("rvo")}
 $("rc").onclick=closeRv;document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("rv").hidden)closeRv()});
-$("rs").onclick=function(){sh(cur+" – Calendario dell’Anti-Avvento: "+location.origin+"/g/"+nd+"/",$("ts"))};
+$("rs").onclick=function(){var n=$("rn").value.trim(),u=location.origin+"/g/"+nd+"/";sh(n?cur+"\n\n"+n+"\n\n– Calendario dell’Anti-Avvento: "+u:cur+" – Calendario dell’Anti-Avvento: "+u,$("ts"))};
 try{if(!/[?&]test(&|$)/.test(location.search)){$("pv").hidden=true;$("pv").style.display="none"}}catch(e){}
 $("pv").onclick=function(){prev=!prev;this.textContent=prev?"Chiudi l’anteprima":"Anteprima: apri tutte le finestrelle";draw()};
 draw();
